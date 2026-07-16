@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I See Hawks in L.A. — Alt-Country / Americana / Los Angeles</title>
+<meta name="description" content="I See Hawks in L.A. — Southern California's leading alt-country, Americana and psychedelic desert rock band since 1999.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#181009;
+    --bg-alt:#211609;
+    --panel:#26170f;
+    --sand:#ecdfc2;
+    --sand-dim:#c9b998;
+    --rust:#c1502e;
+    --rust-bright:#e2703f;
+    --sage:#8a9a68;
+    --dusk:#437877;
+    --line: rgba(236,223,194,0.14);
+    --hawk-dark:#0e0a07;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--sand);
+    font-family:'Spectral',serif;
+    overflow-x:hidden;
+    position:relative;
+    cursor:url("https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto,w_36,h_36,c_pad,b_auto/v1784142783/Logo_I-See-Hawks-In-L.A_1_kixzdk.png") 18 18, auto;
+  }
+  a, button, summary, input[type="submit"]{
+    cursor:url("https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto,w_36,h_36,c_pad,b_auto/v1784142783/Logo_I-See-Hawks-In-L.A_1_kixzdk.png") 18 18, pointer;
+  }
+  /* grain overlay */
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:999;
+    opacity:0.05;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1,h2,h3,.display{
+    font-family:'Rye',cursive;
+    font-weight:400;
+    letter-spacing:0.5px;
+    color:var(--sand);
+  }
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--rust-bright);
+    margin-bottom:14px;
+    display:inline-block;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;height:auto;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;position:relative;z-index:1;}
+  .watermark-logo{position:relative;overflow:hidden;}
+  .watermark-logo::before{
+    content:"";
+    position:absolute;
+    width:680px;height:680px;
+    max-width:85vw;
+    background:url("https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784142783/Logo_I-See-Hawks-In-L.A_1_kixzdk.png") no-repeat center/contain;
+    opacity:0.22;
+    filter:brightness(1.7) saturate(1.3);
+    top:50%;left:50%;
+    transform:translate(-50%,-50%) rotate(-6deg);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;
+    z-index:500;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;
+    background:linear-gradient(to bottom, rgba(24,16,9,0.92), rgba(24,16,9,0));
+    transition:background 0.3s ease;
+  }
+  header.nav.scrolled{background:rgba(24,16,9,0.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+  .nav-logo{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Rye',cursive;
+    font-size:1.05rem;
+    letter-spacing:0.5px;
+    opacity:1;
+    filter:drop-shadow(0 2px 8px rgba(0,0,0,0.6));
+  }
+  .nav-logo img{height:34px;width:auto;}
+  nav.links{display:flex;gap:34px;font-family:'Space Mono',monospace;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;}
+  nav.links a{position:relative;padding-bottom:4px;color:var(--sand-dim);transition:color .2s;}
+  nav.links a:hover{color:var(--rust-bright);}
+  nav.links a::after{
+    content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--rust-bright);
+    transition:width .25s ease;
+  }
+  nav.links a:hover::after{width:100%;}
+
+  .hamburger{
+    display:none;
+    flex-direction:column;
+    gap:6px;
+    width:32px;
+    background:none;border:none;cursor:pointer;
+    z-index:600;
+  }
+  .hamburger span{
+    display:block;height:2px;width:100%;background:var(--sand);
+    transition:transform .35s ease, opacity .35s ease;
+  }
+  .hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+  .hamburger.open span:nth-child(2){opacity:0;}
+  .hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+
+  .mobile-menu{
+    position:fixed;inset:0;
+    background:var(--hawk-dark);
+    z-index:550;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+    transform:translateY(-100%);
+    transition:transform .45s cubic-bezier(.7,0,.3,1);
+  }
+  .mobile-menu.open{transform:translateY(0);}
+  .mobile-menu a{font-family:'Rye',cursive;font-size:1.6rem;color:var(--sand);}
+  .mobile-menu a:hover{color:var(--rust-bright);}
+  .mobile-close{
+    position:absolute;top:22px;right:26px;
+    background:none;border:none;color:var(--sand);
+    font-size:2rem;line-height:1;cursor:pointer;
+    font-family:'Space Mono',monospace;
+  }
+
+  @media(max-width:860px){
+    nav.links{display:none;}
+    .hamburger{display:flex;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    display:flex;flex-direction:column;
+    position:relative;
+    background:var(--hawk-dark);
+  }
+  .hero-logo-band{
+    display:flex;justify-content:center;
+    padding:0 20px 14px;
+  }
+  .hero-logo-band img{
+    height:150px;width:auto;
+    filter:drop-shadow(0 6px 20px rgba(0,0,0,0.6));
+  }
+  .hero-image-band{
+    display:flex;align-items:center;justify-content:center;
+    padding:10px 24px 34px;
+    background:radial-gradient(ellipse at 50% 30%, #2a1a0f 0%, #100a06 75%);
+  }
+  .hero-image-band img{
+    max-height:66vh;
+    width:auto;
+    object-fit:contain;
+    opacity:0.95;
+    filter:sepia(0.15) saturate(1.05);
+    border-radius:2px;
+  }
+  .hero-text-band{
+    text-align:center;
+    padding:12px 28px 0;
+    max-width:800px;margin:0 auto -30px;
+  }
+  .hero-text-band h1{
+    font-size:clamp(2.3rem, 6.5vw, 4.4rem);
+    line-height:0.95;
+  }
+  .hero-sub{
+    font-size:1.05rem;
+    max-width:520px;
+    color:var(--sand-dim);
+    margin:22px auto 30px;
+    font-style:italic;
+  }
+  .btn-row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;}
+  .btn{
+    font-family:'Space Mono',monospace;
+    font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;
+    padding:14px 26px;
+    border:1px solid var(--sand);
+    border-radius:2px;
+    transition:all .25s ease;
+    display:inline-block;
+  }
+  .btn.solid{background:var(--rust);border-color:var(--rust);color:#fff5ea;}
+  .btn.solid:hover{background:var(--rust-bright);border-color:var(--rust-bright);}
+  .btn.outline:hover{background:var(--sand);color:var(--hawk-dark);}
+  @media(max-width:640px){
+    .hero-logo-band{padding-top:0;}
+    .hero-logo-band img{height:100px;}
+    .hero-image-band img{max-height:48vh;}
+  }
+
+  /* ---------- DIVIDER (signature hawk element) ---------- */
+  .divider{
+    position:relative;
+    height:140px;
+    overflow:hidden;
+    background:var(--bg);
+  }
+  .divider svg{position:absolute;bottom:0;left:0;width:100%;height:100%;}
+  .hawk-fly{
+    position:absolute;
+    width:88px;height:auto;
+    top:22%;
+    left:0;
+    will-change:transform;
+    filter:drop-shadow(0 3px 8px rgba(0,0,0,0.5));
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{position:relative;padding:110px 0;background:var(--bg);}
+  section.alt{background:var(--bg-alt);}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(1.9rem,4vw,2.8rem);}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+
+  /* BIO */
+  .bio-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;}
+  .bio-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .bio-photos img{border-radius:2px;width:100%;height:auto;display:block;}
+  .bio-photo-main{grid-column:1/3;}
+  .bio-text p{margin-bottom:20px;line-height:1.75;color:var(--sand-dim);font-size:1.02rem;}
+  .bio-text p:first-of-type::first-letter{
+    font-family:'Rye',cursive;
+    font-size:3.2rem;
+    float:left;line-height:0.8;
+    padding-right:10px;padding-top:6px;
+    color:var(--rust-bright);
+  }
+  .lineup{
+    margin-top:24px;
+    display:flex;flex-wrap:wrap;gap:10px;
+  }
+  .lineup span{
+    font-family:'Space Mono',monospace;font-size:0.72rem;
+    border:1px solid var(--line);padding:6px 12px;border-radius:20px;
+    color:var(--sand-dim);
+  }
+  @media(max-width:860px){.bio-grid{grid-template-columns:1fr;}}
+
+  /* MUSIC */
+  .spotify-embed{
+    border-radius:8px;overflow:hidden;
+    border:1px solid var(--line);
+    background:var(--panel);
+  }
+  .spotify-embed iframe{display:block;}
+  .platforms{
+    margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;
+    font-family:'Space Mono',monospace;font-size:0.78rem;
+  }
+  .platforms a{
+    border:1px solid var(--line);padding:8px 16px;border-radius:20px;color:var(--sand-dim);
+    transition:all .2s ease;
+  }
+  .platforms a:hover{border-color:var(--rust-bright);color:var(--rust-bright);}
+
+  /* PRESS */
+  .press-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .quote-card{
+    position:relative;
+    padding:34px 28px;
+    border-left:3px solid var(--rust);
+    background:var(--panel);
+  }
+  .quote-card .mark{
+    font-family:'Rye',cursive;font-size:3rem;color:var(--rust);line-height:1;
+    display:block;margin-bottom:6px;
+  }
+  .quote-card p{font-size:1.25rem;font-style:italic;line-height:1.5;color:var(--sand);}
+  .quote-card span{
+    display:block;margin-top:16px;font-family:'Space Mono',monospace;font-size:0.75rem;
+    letter-spacing:0.08em;color:var(--sand-dim);text-transform:uppercase;
+  }
+  @media(max-width:760px){.press-grid{grid-template-columns:1fr;}}
+
+  /* NEWS */
+  .news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
+  .news-card{
+    background:var(--panel);border:1px solid var(--line);
+    padding:26px;border-radius:2px;
+  }
+  .news-date{
+    font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--sage);
+    letter-spacing:0.08em;text-transform:uppercase;
+  }
+  .news-card h3{font-size:1.25rem;margin:10px 0 10px;}
+  .news-card p{color:var(--sand-dim);line-height:1.6;font-size:0.94rem;}
+  @media(max-width:760px){.news-grid{grid-template-columns:1fr;}}
+
+  /* VIDEOS */
+  .video-frame{position:relative;padding-top:56.25%;background:#000;border:1px solid var(--line);}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
+  .video-frame-large{max-width:960px;margin:0 auto;}
+
+  /* AGENDA */
+  .agenda-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start;}
+  .tour-tag{
+    font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--sage);
+    letter-spacing:0.08em;text-transform:uppercase;margin-bottom:26px;display:block;
+  }
+  .show-row{
+    display:grid;grid-template-columns:110px 1fr;gap:20px;
+    padding:20px 0;border-bottom:1px solid var(--line);
+    align-items:baseline;
+  }
+  .show-row:first-child{border-top:1px solid var(--line);}
+  .show-date{font-family:'Space Mono',monospace;color:var(--rust-bright);font-size:0.95rem;letter-spacing:0.04em;}
+  .show-venue{font-size:1.1rem;font-family:'Rye',cursive;}
+  .show-city{color:var(--sand-dim);font-size:0.9rem;margin-top:2px;font-family:'Spectral',serif;}
+  .poster-box img{border:1px solid var(--line);}
+  .poster-box p{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--sand-dim);margin-top:12px;text-align:center;text-transform:uppercase;letter-spacing:0.05em;}
+  @media(max-width:860px){.agenda-wrap{grid-template-columns:1fr;}.poster-box{max-width:280px;margin:0 auto;}}
+
+  /* MERCH */
+  .merch-card{
+    display:grid;grid-template-columns:280px 1fr;gap:44px;align-items:center;
+    background:var(--panel);border:1px solid var(--line);padding:36px;
+  }
+  .merch-swatch{
+    aspect-ratio:1;background:linear-gradient(135deg,#2c3524,#1b2117);
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);
+  }
+  .merch-swatch .hawk-icon{width:60%;height:auto;}
+  .merch-card h3{font-size:1.6rem;margin-bottom:12px;}
+  .merch-price{font-family:'Space Mono',monospace;color:var(--rust-bright);font-size:1.4rem;margin:14px 0;}
+  .merch-card p.desc{color:var(--sand-dim);line-height:1.7;margin-bottom:20px;}
+  @media(max-width:700px){.merch-card{grid-template-columns:1fr;}}
+
+  .store-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:22px;
+  }
+  .store-card{
+    background:var(--panel);border:1px solid var(--line);
+    padding:14px;border-radius:2px;
+    transition:transform .25s ease;
+  }
+  .store-card:hover{transform:translateY(-4px);}
+  .store-card img{width:100%;aspect-ratio:1;object-fit:contain;background:#0e0a07;}
+  .store-card h4{font-family:'Rye',cursive;font-size:0.98rem;margin-top:12px;font-weight:400;}
+  .store-card span{font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--sand-dim);display:block;margin-top:4px;}
+  .store-card details{margin-top:10px;}
+  .store-card summary{
+    font-family:'Space Mono',monospace;font-size:0.66rem;letter-spacing:0.05em;text-transform:uppercase;
+    color:var(--sage);cursor:pointer;list-style:none;
+  }
+  .store-card summary::-webkit-details-marker{display:none;}
+  .store-card summary::after{content:" +";}
+  .store-card details[open] summary::after{content:" –";}
+  .store-card details p{
+    font-size:0.82rem;color:var(--sand-dim);line-height:1.55;margin-top:8px;
+  }
+  .btn-buy{
+    display:inline-block;margin-top:12px;
+    font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;
+    color:var(--rust-bright);border-bottom:1px solid var(--rust-bright);padding-bottom:2px;
+  }
+  .btn-buy:hover{color:var(--sand);border-color:var(--sand);}
+  .store-note{color:var(--sand-dim);font-size:0.92rem;margin-top:36px;max-width:640px;line-height:1.6;}
+
+  /* NEWSLETTER */
+  .newsletter-box{
+    display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;
+    background:var(--panel);border:1px solid var(--line);
+    padding:44px;border-radius:4px;
+  }
+  .newsletter-box h2{font-size:1.9rem;margin:10px 0 12px;}
+  .newsletter-box p{color:var(--sand-dim);line-height:1.6;}
+  .newsletter-form{display:flex;gap:12px;flex-wrap:wrap;}
+  .newsletter-form input{
+    flex:1;min-width:200px;
+    background:var(--bg);border:1px solid var(--line);
+    color:var(--sand);padding:14px 16px;font-family:'Spectral',serif;font-size:0.95rem;
+    border-radius:2px;
+  }
+  .newsletter-form input::placeholder{color:var(--sand-dim);}
+  .newsletter-form button{border:1px solid var(--rust);cursor:pointer;}
+  .newsletter-note{font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--sage);margin-top:14px;display:none;}
+  @media(max-width:760px){.newsletter-box{grid-template-columns:1fr;}}
+
+  /* CONTACT */
+  .contact-wrap{text-align:center;max-width:600px;margin:0 auto;}
+  .contact-wrap h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:22px;}
+  .contact-wrap p{color:var(--sand-dim);margin-bottom:34px;}
+  .social-row{display:flex;justify-content:center;gap:26px;margin-top:44px;font-family:'Space Mono',monospace;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.06em;}
+  .social-row a{color:var(--sand-dim);border-bottom:1px solid transparent;transition:all .2s;}
+  .social-row a:hover{color:var(--rust-bright);border-color:var(--rust-bright);}
+
+  /* FOOTER */
+  footer{
+    padding:50px 28px 36px;
+    border-top:1px solid var(--line);
+    text-align:center;
+    background:var(--hawk-dark);
+  }
+  .made-by{
+    font-family:'Rye',cursive;
+    font-size:1.3rem;
+    letter-spacing:0.03em;
+  }
+  .made-by .studio{color:var(--rust-bright);}
+  .foot-year{font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--sand-dim);margin-top:10px;}
+  @media(min-width:640px){
+    .made-by br{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="siteNav">
+  <div class="nav-logo">
+    <img src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784142783/Logo_I-See-Hawks-In-L.A_1_kixzdk.png" alt="I See Hawks in L.A. logo">
+    I See Hawks in L.A.
+  </div>
+  <nav class="links">
+    <a href="#bio">Bio</a>
+    <a href="#music">Music</a>
+    <a href="#news">News</a>
+    <a href="#agenda">Shows</a>
+    <a href="#merch">Shop</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">&times;</button>
+  <a href="#bio" class="mobile-link">Bio</a>
+  <a href="#music" class="mobile-link">Music</a>
+  <a href="#news" class="mobile-link">News</a>
+  <a href="#press" class="mobile-link">Press</a>
+  <a href="#agenda" class="mobile-link">Shows</a>
+  <a href="#merch" class="mobile-link">Shop</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-logo-band">
+    <img src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784142783/Logo_I-See-Hawks-In-L.A_1_kixzdk.png" alt="I See Hawks in L.A. logo">
+  </div>
+  <div class="hero-image-band">
+    <img src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784142784/I-See-Hawks-in-LA_qf5xvq.jpg" alt="I See Hawks in L.A. band portrait">
+  </div>
+  <div class="hero-text-band">
+    <span class="eyebrow">Southern California · Est. 1999</span>
+    <h1>I SEE HAWKS<br>IN L.A.</h1>
+    <p class="hero-sub">Alt-country, Americana and psychedelic desert rock, born on a Mojave trek and still riding the endless highway.</p>
+    <div class="btn-row">
+      <a href="#music" class="btn solid">Hear the Music</a>
+      <a href="#contact" class="btn outline">Contact</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider" data-divider>
+  <svg viewBox="0 0 1200 140" preserveAspectRatio="none">
+    <path d="M0,140 L0,90 L120,60 L260,95 L400,45 L560,80 L700,30 L860,70 L1000,40 L1120,85 L1200,55 L1200,140 Z" fill="#211609"/>
+    <path d="M0,140 L0,110 L150,80 L320,115 L480,70 L620,100 L780,55 L920,95 L1060,65 L1200,100 L1200,140 Z" fill="#26170f"/>
+  </svg>
+  <img class="hawk-fly" data-hawk src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto,w_140/v1784142783/Logo_I-See-Hawks-In-L.A_1_kixzdk.png" alt="">
+</div>
+
+<!-- BIO -->
+<section id="bio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Band</span>
+      <h2>Ten Records, One Endless Highway</h2>
+    </div>
+    <div class="bio-grid reveal">
+      <div class="bio-photos">
+        <img class="bio-photo-main" src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784142782/I-See-Hawks-in-LA_4_a9bhrl.jpg" alt="I See Hawks in L.A. band with guitars">
+        <img src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784142788/I-See-Hawks-in-LA_3_xxcwfj.jpg" alt="Black and white band portrait">
+        <img src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784142782/I-See-Hawks-in-LA_6-bw_xnuusx.jpg" alt="Black and white on stage">
+      </div>
+      <div class="bio-text">
+        <p>I See Hawks in L.A. are Southern California's leading alt-country, Americana and folk-rock band, with ten critically acclaimed releases. Formed in 1999 on an East Mojave desert trek by Rob Waller and brothers Paul and Anthony Lacques, the band first gathered on a front porch in Echo Park, drank whiskey, and wrote their first batch of songs.</p>
+        <p>Twenty-five years later, the Hawks are still a fixture of the L.A. scene, known for dense three-part harmonies, innovative telecaster and pedal steel, and unadorned acoustic songs musing on mortality, whales, the endless highway, and the geography of a pre-apocalyptic Los Angeles.</p>
+        <p>Since the passing of founding guitarist Paul Lacques in 2024, Dan Wistrom has been filling out the Hawks' sound on pedal steel, guitar and vocals, alongside the band's long-running core.</p>
+        <div class="lineup">
+          <span>Rob Waller — vocals, guitar</span>
+          <span>Paul Marshall — bass, vocals</span>
+          <span>Victoria Jacobs — drums, vocals</span>
+          <span>Dan Wistrom — pedal steel, guitar, vocals</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 1200 140" preserveAspectRatio="none">
+    <path d="M0,140 L0,90 L120,60 L260,95 L400,45 L560,80 L700,30 L860,70 L1000,40 L1120,85 L1200,55 L1200,140 Z" fill="#181009"/>
+    <path d="M0,140 L0,110 L150,80 L320,115 L480,70 L620,100 L780,55 L920,95 L1060,65 L1200,100 L1200,140 Z" fill="#211609"/>
+  </svg>
+  <img class="hawk-fly" data-hawk src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto,w_140/v1784142783/Logo_I-See-Hawks-In-L.A_1_kixzdk.png" alt="">
+</div>
+
+<!-- MUSIC -->
+<section id="music" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Discography</span>
+      <h2>Ten Studio Albums, Western Seeds Records</h2>
+    </div>
+    <div class="spotify-embed reveal">
+      <iframe src="https://open.spotify.com/embed/artist/1b5IKVz30ek0dp7zFOUdcQ?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+    <div class="platforms reveal">
+      <a href="https://iseehawksinla.bandcamp.com" target="_blank" rel="noopener">Bandcamp</a>
+      <a href="https://open.spotify.com/artist/1b5IKVz30ek0dp7zFOUdcQ" target="_blank" rel="noopener">Spotify</a>
+      <a href="#">Apple Music</a>
+      <a href="#">Amazon Music</a>
+      <a href="https://www.youtube.com/channel/UCIQfQQ7_uFIaIWNYEQyQaqQ" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 1200 140" preserveAspectRatio="none">
+    <path d="M0,140 L0,90 L120,60 L260,95 L400,45 L560,80 L700,30 L860,70 L1000,40 L1120,85 L1200,55 L1200,140 Z" fill="#211609"/>
+    <path d="M0,140 L0,110 L150,80 L320,115 L480,70 L620,100 L780,55 L920,95 L1060,65 L1200,100 L1200,140 Z" fill="#181009"/>
+  </svg>
+  <img class="hawk-fly" data-hawk src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto,w_140/v1784142783/Logo_I-See-Hawks-In-L.A_1_kixzdk.png" alt="">
+</div>
+
+<!-- PRESS -->
+<section id="press" class="watermark-logo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Press</span>
+      <h2>What They're Saying</h2>
+    </div>
+    <div class="press-grid reveal">
+      <div class="quote-card">
+        <span class="mark">“</span>
+        <p>One of California's unique treasures.</p>
+        <span>— Dave Alvin</span>
+      </div>
+      <div class="quote-card">
+        <span class="mark">“</span>
+        <p>The finest country rock band on the planet.</p>
+        <span>— MOJO</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 1200 140" preserveAspectRatio="none">
+    <path d="M0,140 L0,90 L120,60 L260,95 L400,45 L560,80 L700,30 L860,70 L1000,40 L1120,85 L1200,55 L1200,140 Z" fill="#181009"/>
+    <path d="M0,140 L0,110 L150,80 L320,115 L480,70 L620,100 L780,55 L920,95 L1060,65 L1200,100 L1200,140 Z" fill="#211609"/>
+  </svg>
+  <img class="hawk-fly" data-hawk src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto,w_140/v1784142783/Logo_I-See-Hawks-In-L.A_1_kixzdk.png" alt="">
+</div>
+
+<!-- NEWS -->
+<section id="news" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">In The Nest</span>
+      <h2>Latest News</h2>
+    </div>
+    <div class="news-grid reveal">
+      <article class="news-card">
+        <span class="news-date">Jul 8, 2026</span>
+        <h3>Hawks Headed to the Pacific Northwest</h3>
+        <p>The Hawks announce their Summer PNW Tour, with stops from Locke, CA up through Washington and Oregon. Full dates below.</p>
+      </article>
+      <article class="news-card">
+        <span class="news-date">Feb 19, 2026</span>
+        <h3>A Night at Dinosaur Farm Speakeasy</h3>
+        <p>Writer Michael Doherty caught the Hawks at a quirky South Pasadena toy-store venue, praising Dan Wistrom's guitar work and Victoria Jacobs' turn on lead vocals for "Skipping Stones."</p>
+      </article>
+      <article class="news-card">
+        <span class="news-date">Sep 17, 2025</span>
+        <h3>Back at McCabe's, for Paul</h3>
+        <p>The Hawks returned to McCabe's for a sold-out show honoring what would have been Paul Lacques' birthday, with Dan Wistrom now fully at home on guitar and pedal steel.</p>
+      </article>
+      <article class="news-card">
+        <span class="news-date">Jan 17, 2024</span>
+        <h3>Remembering Paul Lacques</h3>
+        <p>The Hawks said goodbye to founding guitarist Paul Lacques, a gifted songwriter, arranger and lifelong friend to the band, whose spirit lives on in every show since.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 1200 140" preserveAspectRatio="none">
+    <path d="M0,140 L0,90 L120,60 L260,95 L400,45 L560,80 L700,30 L860,70 L1000,40 L1120,85 L1200,55 L1200,140 Z" fill="#211609"/>
+    <path d="M0,140 L0,110 L150,80 L320,115 L480,70 L620,100 L780,55 L920,95 L1060,65 L1200,100 L1200,140 Z" fill="#181009"/>
+  </svg>
+  <img class="hawk-fly" data-hawk src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto,w_140/v1784142783/Logo_I-See-Hawks-In-L.A_1_kixzdk.png" alt="">
+</div>
+
+<!-- VIDEOS -->
+<section id="videos" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Watch</span>
+      <h2>On Screen</h2>
+    </div>
+    <div class="video-frame video-frame-large reveal">
+      <iframe src="https://www.youtube.com/embed/YLLM_z2J9YY" title="I See Hawks in L.A. video" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 1200 140" preserveAspectRatio="none">
+    <path d="M0,140 L0,90 L120,60 L260,95 L400,45 L560,80 L700,30 L860,70 L1000,40 L1120,85 L1200,55 L1200,140 Z" fill="#211609"/>
+    <path d="M0,140 L0,110 L150,80 L320,115 L480,70 L620,100 L780,55 L920,95 L1060,65 L1200,100 L1200,140 Z" fill="#181009"/>
+  </svg>
+  <img class="hawk-fly" data-hawk src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto,w_140/v1784142783/Logo_I-See-Hawks-In-L.A_1_kixzdk.png" alt="">
+</div>
+
+<!-- AGENDA -->
+<section id="agenda">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">On the Road</span>
+      <h2>Upcoming Shows</h2>
+    </div>
+    <div class="agenda-wrap reveal">
+      <div>
+        <span class="tour-tag">2026 Tour Dates</span>
+        <div class="show-row">
+          <div class="show-date">Jul 19</div>
+          <div>
+            <div class="show-venue">Hawks Return to the Tuning Fork</div>
+            <div class="show-city">7:00 – 9:00 pm</div>
+          </div>
+        </div>
+        <div class="show-row">
+          <div class="show-date">Aug 5</div>
+          <div>
+            <div class="show-venue">The Pearl</div>
+            <div class="show-city">Locke, CA</div>
+          </div>
+        </div>
+        <div class="show-row">
+          <div class="show-date">Aug 7</div>
+          <div>
+            <div class="show-venue">Stevenson Waterfront Music Festival</div>
+            <div class="show-city">Stevenson, WA</div>
+          </div>
+        </div>
+        <div class="show-row">
+          <div class="show-date">Aug 8</div>
+          <div>
+            <div class="show-venue">Ilwaco Cider Co.</div>
+            <div class="show-city">Ilwaco, WA</div>
+          </div>
+        </div>
+        <div class="show-row">
+          <div class="show-date">Aug 9</div>
+          <div>
+            <div class="show-venue">House Concert</div>
+            <div class="show-city">Portland, OR</div>
+          </div>
+        </div>
+        <div class="show-row">
+          <div class="show-date">Aug 10</div>
+          <div>
+            <div class="show-venue">Public Coast Brewing</div>
+            <div class="show-city">Cannon Beach, OR — free show</div>
+          </div>
+        </div>
+        <div class="show-row">
+          <div class="show-date">Aug 13</div>
+          <div>
+            <div class="show-venue">The Side Door, with Richie and Katie</div>
+            <div class="show-city">Sacramento, CA — $30</div>
+          </div>
+        </div>
+        <div class="show-row">
+          <div class="show-date">Sep 19</div>
+          <div>
+            <div class="show-venue">25th Anniversary of ISHILA, with Rick &amp; Tony</div>
+            <div class="show-city">McCabe's, Santa Monica, CA — $32</div>
+          </div>
+        </div>
+        <div class="show-row">
+          <div class="show-date">Oct 1</div>
+          <div>
+            <div class="show-venue">The Purple Onion</div>
+            <div class="show-city">Saluda, NC — $14</div>
+          </div>
+        </div>
+        <div class="show-row">
+          <div class="show-date">Oct 2</div>
+          <div>
+            <div class="show-venue">Albino Skunkfest</div>
+            <div class="show-city">Greer, SC</div>
+          </div>
+        </div>
+        <div class="show-row">
+          <div class="show-date">Oct 4</div>
+          <div>
+            <div class="show-venue">Visart Video</div>
+            <div class="show-city">Charlotte, NC — $20</div>
+          </div>
+        </div>
+      </div>
+      <div class="poster-box">
+        <img src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784142784/Agenda_2026_aug_hs8ju9.jpg" alt="Summer PNW Tour 2026 poster">
+        <p>Full tour poster</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 1200 140" preserveAspectRatio="none">
+    <path d="M0,140 L0,90 L120,60 L260,95 L400,45 L560,80 L700,30 L860,70 L1000,40 L1120,85 L1200,55 L1200,140 Z" fill="#181009"/>
+    <path d="M0,140 L0,110 L150,80 L320,115 L480,70 L620,100 L780,55 L920,95 L1060,65 L1200,100 L1200,140 Z" fill="#211609"/>
+  </svg>
+  <img class="hawk-fly" data-hawk src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto,w_140/v1784142783/Logo_I-See-Hawks-In-L.A_1_kixzdk.png" alt="">
+</div>
+
+<!-- MERCH -->
+<section id="merch" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Shop</span>
+      <h2>From the Hawks Nest</h2>
+    </div>
+    <div class="merch-card reveal">
+      <div class="merch-swatch">
+        <img class="hawk-icon" src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784144259/Store_I-See-Hawks-in-LA_Shirt_vjssav.jpg" alt="Hawks logo t-shirt">
+      </div>
+      <div>
+        <h3>Hawks Logo T-Shirt</h3>
+        <p class="desc">Hand-screened Hawks logo, all sizes. Color combos change with the seasons — the current run is the Hawks logo in dark green.</p>
+        <div class="merch-price">$40</div>
+        <a href="mailto:info@iseehawks.com?subject=T-shirt order" class="btn solid">Order via Email</a>
+      </div>
+    </div>
+
+    <div class="store-grid reveal" style="margin-top:56px;">
+      <div class="store-card">
+        <img src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784144259/Store_I-See-Hawks-in-LA_One-Our-Way-cover_jqppya.png" alt="On Our Way album cover">
+        <h4>On Our Way</h4>
+        <span>2021</span>
+        <details>
+          <summary>More info</summary>
+          <p>Recorded and released during the pandemic years, a full-band return after the stripped-down era before it.</p>
+        </details>
+        <a href="https://iseehawksinla.bandcamp.com/album/on-our-way" target="_blank" rel="noopener" class="btn-buy">Buy</a>
+      </div>
+      <div class="store-card">
+        <img src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784144241/Store_I-See-Hawks-in-LA_Cover_Mystery-Drug_a8ml7j.jpg" alt="Mystery Drug album cover">
+        <h4>Mystery Drug</h4>
+        <span>2013</span>
+        <details>
+          <summary>More info</summary>
+          <p>The Hawks' seventh full-length, marking Victoria Jacobs' recording debut on drums, with surreal songs on ghosts, aquifers, and existential wandering.</p>
+        </details>
+        <a href="https://iseehawksinla.bandcamp.com/album/mystery-drug" target="_blank" rel="noopener" class="btn-buy">Buy</a>
+      </div>
+      <div class="store-card">
+        <img src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784144240/Store_I-See-Hawks-in-LA_Cover_Live-And-Never-Learn_flseh6.jpg" alt="Live and Never Learn album cover">
+        <h4>Live and Never Learn</h4>
+        <span>2018</span>
+        <details>
+          <summary>More info</summary>
+          <p>Debuted at #1 on the Freeform American Roots chart, with songs touching on grief, sobriety, and life on the road.</p>
+        </details>
+        <a href="https://iseehawksinla.bandcamp.com/album/live-and-never-learn" target="_blank" rel="noopener" class="btn-buy">Buy</a>
+      </div>
+      <div class="store-card">
+        <img src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784144240/Store_I-See-Hawks-in-LA_Intentions-CD-cover_znbvea.jpg" alt="Hawks With Good Intentions album cover">
+        <h4>Hawks With Good Intentions</h4>
+        <span>2019</span>
+        <details>
+          <summary>More info</summary>
+          <p>A warm, classic-country-rooted collaboration, leaning into vulnerability and old-school songcraft.</p>
+        </details>
+        <a href="https://iseehawksinla.bandcamp.com/album/hawks-with-good-intentions" target="_blank" rel="noopener" class="btn-buy">Buy</a>
+      </div>
+      <div class="store-card">
+        <img src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784144245/Store_I-See-Hawks-in-LA_Cover_New-Kind-Of-Lonely_fbk2cg.jpg" alt="New Kind of Lonely album cover">
+        <h4>New Kind of Lonely</h4>
+        <span>2012 — all acoustic</span>
+        <details>
+          <summary>More info</summary>
+          <p>The Hawks' first all-acoustic record, personal and stripped down, warmly received at folk conventions across the country.</p>
+        </details>
+        <a href="https://iseehawksinla.bandcamp.com/album/new-kind-of-lonely" target="_blank" rel="noopener" class="btn-buy">Buy</a>
+      </div>
+      <div class="store-card">
+        <img src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784144245/Store_I-See-Hawks-in-LA_Shoulda-Been-Gold_lbhnhh.jpg" alt="Shoulda Been Gold album cover">
+        <h4>Shoulda Been Gold</h4>
+        <span>2010 — best of</span>
+        <details>
+          <summary>More info</summary>
+          <p>A self-aware "greatest hits" title, since the band never actually had a hit, plus six previously unreleased bonus tracks.</p>
+        </details>
+        <a href="https://iseehawksinla.bandcamp.com/album/shoulda-been-gold" target="_blank" rel="noopener" class="btn-buy">Buy</a>
+      </div>
+      <div class="store-card">
+        <img src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784144245/Store_I-See-Hawks-in-LA_Hallowed-Ground_avgonm.jpg" alt="Hallowed Ground album cover">
+        <h4>Hallowed Ground</h4>
+        <span>2008 — Celtic-tinged</span>
+        <details>
+          <summary>More info</summary>
+          <p>A Celtic-flavored record with guest fiddlers and pedal steel, spending months in the top 10 of the Freeform American Roots chart.</p>
+        </details>
+        <a href="https://iseehawksinla.bandcamp.com/album/hallowed-ground" target="_blank" rel="noopener" class="btn-buy">Buy</a>
+      </div>
+      <div class="store-card">
+        <img src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784144258/Store_I-See-Hawks-in-LA_California-Country_xpwwjd.jpg" alt="California Country album cover">
+        <h4>California Country</h4>
+        <span>2006</span>
+        <details>
+          <summary>More info</summary>
+          <p>Guest spots from Chris Hillman and Rick Shea, tackling wry, offbeat Americana subjects from Disney World to Senator Byrd.</p>
+        </details>
+        <a href="https://iseehawksinla.bandcamp.com/album/california-country" target="_blank" rel="noopener" class="btn-buy">Buy</a>
+      </div>
+      <div class="store-card">
+        <img src="https://res.cloudinary.com/dvznmnpys/image/upload/f_auto,q_auto/v1784144241/Store_I-See-Hawks-in-LA_Cover-Fancy-Free_fzbdmw.jpg" alt="Fancy Free album cover">
+        <h4>Fancy Free</h4>
+        <span>Rob Waller solo album</span>
+        <details>
+          <summary>More info</summary>
+          <p>Rob Waller's solo debut, a set of unusual covers spanning Nina Simone, Daniel Johnston, and Willie Nelson.</p>
+        </details>
+        <a href="https://robertrexwallerjr.bandcamp.com/album/fancy-free" target="_blank" rel="noopener" class="btn-buy">Buy</a>
+      </div>
+    </div>
+    <p class="store-note">All ten Hawks records, plus companion releases, are available to stream and buy on Bandcamp. Physical copies and signed CDs: email the band directly.</p>
+    <div class="platforms" style="margin-top:0;">
+      <a href="https://iseehawksinla.bandcamp.com" target="_blank" rel="noopener">Shop on Bandcamp</a>
+      <a href="mailto:info@iseehawks.com?subject=Album order">Email for physical copies</a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="wrap">
+    <div class="newsletter-box reveal">
+      <div>
+        <span class="eyebrow">Join the Flock</span>
+        <h2>Get Hawks News in Your Inbox</h2>
+        <p>New releases, tour dates, and the occasional strange story from the road. No spam, unsubscribe any time.</p>
+      </div>
+      <form class="newsletter-form" action="#" method="POST" id="newsletterForm">
+        <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address">
+        <button type="submit" class="btn solid">Sign Up</button>
+      </form>
+      <p class="newsletter-note" id="newsletterNote">Thanks — you're on the list!</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="alt watermark-logo">
+  <div class="wrap contact-wrap reveal">
+    <span class="eyebrow">Get In Touch</span>
+    <h2>Booking, Press &amp; Everything Else</h2>
+    <p>For bookings, press kits, or general questions, drop the Hawks a line.</p>
+    <a href="mailto:info@iseehawks.com" class="btn solid">info@iseehawks.com</a>
+    <div class="social-row">
+      <a href="https://www.instagram.com/iseehawksinla/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/iseehawksinla/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.youtube.com/channel/UCIQfQQ7_uFIaIWNYEQyQaqQ" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://iseehawksinla.bandcamp.com" target="_blank" rel="noopener">Bandcamp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="made-by">Made by<br class="mobile-break"> <span class="studio">Spotglow Studio</span></div>
+  <div class="foot-year">© 2026</div>
+</footer>
+
+<script>
+  // nav scroll state
+  const nav = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // hamburger menu
+  const hamburger = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  function closeMenu(){
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileClose.addEventListener('click', closeMenu);
+  document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', closeMenu));
+
+  // newsletter form (placeholder — wire action= to a real endpoint, e.g. Formspree, before going live)
+  const newsletterForm = document.getElementById('newsletterForm');
+  if(newsletterForm){
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('newsletterNote').style.display = 'block';
+      newsletterForm.reset();
+    });
+  }
+
+  // reveal on scroll
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!prefersReduced){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target);} });
+    }, {threshold:0.15});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // hawk parallax drift across dividers
+    const hawks = document.querySelectorAll('[data-hawk]');
+    let ticking = false;
+    function updateHawks(){
+      const vh = window.innerHeight;
+      hawks.forEach((hawk) => {
+        const divider = hawk.closest('.divider');
+        const rect = divider.getBoundingClientRect();
+        const progress = 1 - (rect.top / vh);
+        const clamped = Math.max(-0.15, Math.min(1.15, progress));
+        const travel = rect.width + 160; // full divider width plus off-screen buffer both sides
+        const x = -80 + clamped * travel; // px, starts off-screen left, ends off-screen right
+        hawk.style.transform = `translateX(${x}px) translateY(${Math.sin(clamped*3.14)*-14}px)`;
+      });
+      ticking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if(!ticking){ requestAnimationFrame(updateHawks); ticking = true; }
+    });
+    updateHawks();
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+  }
+</script>
+</body>
+</html>
